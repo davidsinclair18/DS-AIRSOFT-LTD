@@ -1,0 +1,145 @@
+# Create a dark street + military themed website and zip it
+
+import os, zipfile
+
+base_path = "/mnt/data/street_military_website"
+os.makedirs(base_path, exist_ok=True)
+
+html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Ops</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>STREET OPS</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Gear</a>
+    <a href="#">Drops</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>TACTICAL STREETWEAR</h2>
+  <p>Built for the streets. Designed for movement.</p>
+  <button onclick="showDrop()">ENTER DROP ZONE</button>
+</section>
+
+<section class="grid">
+  <div class="card">TACTICAL HOODIES</div>
+  <div class="card">COMBAT TEES</div>
+  <div class="card">UTILITY GEAR</div>
+</section>
+
+<footer>
+  <p>© 2026 STREET OPS</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+"""
+
+css = """body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0b0f0b;
+  color:#d0d0d0;
+}
+
+header {
+  background:#111;
+  padding:20px;
+  text-align:center;
+  border-bottom:2px solid #2e3b2e;
+}
+
+header h1 {
+  letter-spacing:4px;
+  color:#8aa67a;
+}
+
+nav a {
+  margin:0 15px;
+  color:#6f8f6f;
+  text-decoration:none;
+}
+
+nav a:hover {
+  color:#cdeccd;
+}
+
+.hero {
+  height:70vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+              url('https://images.unsplash.com/photo-1504215680853-026ed2a45def');
+  background-size:cover;
+  text-align:center;
+}
+
+.hero h2 {
+  font-size:3em;
+  margin-bottom:10px;
+  color:#cdeccd;
+}
+
+button {
+  padding:12px 25px;
+  background:#556b2f;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.grid {
+  display:flex;
+  gap:20px;
+  padding:40px;
+}
+
+.card {
+  flex:1;
+  background:#111;
+  padding:40px;
+  text-align:center;
+  border:1px solid #2e3b2e;
+  transition:0.3s;
+}
+
+.card:hover {
+  background:#556b2f;
+  color:#fff;
+}
+"""
+
+js = """function showDrop() {
+  alert("Mission incoming: New drop soon.");
+}
+"""
+
+with open(os.path.join(base_path, "index.html"), "w") as f:
+    f.write(html)
+
+with open(os.path.join(base_path, "styles.css"), "w") as f:
+    f.write(css)
+
+with open(os.path.join(base_path, "script.js"), "w") as f:
+    f.write(js)
+
+zip_path = "/mnt/data/street_military_website.zip"
+with zipfile.ZipFile(zip_path, 'w') as z:
+    for root, dirs, files in os.walk(base_path):
+        for file in files:
+            z.write(os.path.join(root, file), file)
+
+zip_path
